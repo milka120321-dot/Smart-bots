@@ -181,6 +181,30 @@ export const carProfile = {
   ],
 };
 
+export const nearbyHelpers = [
+  {
+    id: 'h1',
+    name: 'Асет',
+    skills: 'Прикурить · бензин',
+    distance: '1.1 км',
+    eta: '~12 мин',
+  },
+  {
+    id: 'h2',
+    name: 'Марат',
+    skills: 'Эвакуатор · колесо',
+    distance: '2.4 км',
+    eta: '~18 мин',
+  },
+  {
+    id: 'h3',
+    name: 'Данияр',
+    skills: 'Прикурить · мелкий ремонт',
+    distance: '3.0 км',
+    eta: '~22 мин',
+  },
+];
+
 export const guides = [
   {
     id: 'buy-used',

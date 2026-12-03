@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { sosCases } from '../data';
+import { nearbyHelpers, sosCases } from '../data';
 
 export function Sos() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -29,10 +29,34 @@ export function Sos() {
             ))}
           </div>
           <Link to="/services?cat=tow" className="btn btn-danger">
-            Вызвать помощь рядом
+            Вызвать компанию рядом
           </Link>
-          <p className="empty-note">В полной версии здесь будет вызов эвакуатора и связь с оператором.</p>
         </div>
+
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <h2>Помощники рядом</h2>
+              <p>Люди, которые могут прикурить, подвезти бензин или помочь с колесом</p>
+            </div>
+          </div>
+          <div className="list">
+            {nearbyHelpers.map((helper) => (
+              <button key={helper.id} className="list-item" type="button">
+                <div className="icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
+                  {helper.eta.replace('~', '')}
+                </div>
+                <div className="body">
+                  <strong>{helper.name}</strong>
+                  <span>
+                    {helper.distance} · {helper.skills}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+          <p className="empty-note">В полной версии помощники будут онлайн по геолокации.</p>
+        </section>
       </div>
     );
   }
@@ -41,7 +65,7 @@ export function Sos() {
     <div className="page">
       <div className="page-title">
         <h1>Помощь на дороге</h1>
-        <p className="muted">Выберите, что случилось — покажем понятные шаги</p>
+        <p className="muted">Выберите, что случилось — шаги + люди и компании рядом</p>
       </div>
 
       <button className="btn btn-danger" type="button" style={{ marginBottom: 18 }}>
@@ -66,6 +90,33 @@ export function Sos() {
           </button>
         ))}
       </div>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2>Сейчас онлайн</h2>
+            <p>Демо-помощники, готовые выехать</p>
+          </div>
+        </div>
+        <div className="list">
+          {nearbyHelpers.map((helper) => (
+            <button key={helper.id} className="list-item" type="button">
+              <div className="icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
+                !
+              </div>
+              <div className="body">
+                <strong>{helper.name}</strong>
+                <span>
+                  {helper.distance} · {helper.skills}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+        <Link to="/register" className="btn btn-ghost" style={{ marginTop: 12, width: '100%' }}>
+          Хочу помогать другим
+        </Link>
+      </section>
     </div>
   );
 }
