@@ -20,7 +20,8 @@ export function Logo({ size = 28, withWordmark = true, className, style }: LogoP
         role={withWordmark ? 'presentation' : 'img'}
         aria-label={withWordmark ? undefined : 'VGarage'}
       >
-        <rect width="64" height="64" rx="16" fill="#0B0D10" />
+        <rect width="64" height="64" rx="16" fill="#12161F" />
+        <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
         <path
           d="M18 18 L32 50 L46 18"
           stroke="#F5A623"
@@ -31,7 +32,7 @@ export function Logo({ size = 28, withWordmark = true, className, style }: LogoP
         <rect x="14" y="26" width="36" height="8" rx="2.5" fill="#7EB8DA" />
         <path
           d="M20 30 H26 M30 30 H36 M40 30 H46"
-          stroke="#0B0D10"
+          stroke="#12161F"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
