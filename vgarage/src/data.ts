@@ -45,7 +45,7 @@ export const hubModules = [
     title: 'Топливо и расходы',
     desc: 'Заправки и учёт трат',
     to: '/services?cat=fuel',
-    icon: '⛽',
+    icon: '◇',
     tone: 'brand' as const,
   },
   {
