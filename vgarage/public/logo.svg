@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="VGarage">
   <rect width="64" height="64" rx="16" fill="#12161F"/>
   <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-  <!-- V as prefix, left -->
-  <path d="M10 16 L20 48 L30 16" stroke="#F5A623" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- G as main letter, right - garage door feel -->
-  <path d="M48 22.5 A14 14 0 1 0 48 41.5" stroke="#F4F6F8" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M48 32 H38" stroke="#7EB8DA" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- V = приставка -->
+  <path d="M8 15 L17 49 L26 15" stroke="#F5A623" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- G = главная буква -->
+  <path d="M50 21.5 A15 15 0 1 0 50 42.5" stroke="#F4F6F8" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M50 32 H37.5" stroke="#7EB8DA" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M50 32 V41" stroke="#7EB8DA" stroke-width="5.2" stroke-linecap="round"/>
 </svg>

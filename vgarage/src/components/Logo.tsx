@@ -30,22 +30,21 @@ export function Logo({ size = 28, withWordmark = true, className, style }: LogoP
           stroke="rgba(255,255,255,0.12)"
           strokeWidth="1.5"
         />
-        {/* V = приставка */}
         <path
-          d="M10 16 L20 48 L30 16"
+          d="M8 15 L17 49 L26 15"
           stroke="#F5A623"
-          strokeWidth="5.5"
+          strokeWidth="5.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* G = главная буква Garage */}
         <path
-          d="M48 22.5 A14 14 0 1 0 48 41.5"
+          d="M50 21.5 A15 15 0 1 0 50 42.5"
           stroke="#F4F6F8"
-          strokeWidth="5.5"
+          strokeWidth="5.2"
           strokeLinecap="round"
         />
-        <path d="M48 32 H38" stroke="#7EB8DA" strokeWidth="5.5" strokeLinecap="round" />
+        <path d="M50 32 H37.5" stroke="#7EB8DA" strokeWidth="5.2" strokeLinecap="round" />
+        <path d="M50 32 V41" stroke="#7EB8DA" strokeWidth="5.2" strokeLinecap="round" />
       </svg>
       {withWordmark && (
         <span className="brand" style={{ fontSize: size > 30 ? '1.35rem' : '1.05rem' }}>
