@@ -148,6 +148,16 @@ p {
   z-index: 1;
 }
 
+.hero-logo {
+  margin-bottom: 14px;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+
+.hero-logo svg {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
 .hero-brand {
   font-family: Syne, sans-serif;
   font-weight: 800;

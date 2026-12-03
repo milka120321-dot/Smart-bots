@@ -8,6 +8,7 @@ import {
   type HelperSkill,
   type UserRole,
 } from '../auth';
+import { Logo } from '../components/Logo';
 
 const roles: { id: UserRole; title: string; desc: string; icon: string }[] = [
   {
@@ -82,6 +83,7 @@ export function Register() {
       <Link to="/" className="back">
         ← На главную
       </Link>
+      <Logo size={36} style={{ marginBottom: 18 }} />
       <div className="page-title">
         <h1>{profile ? 'Профиль' : 'Регистрация'}</h1>
         <p className="muted">Выберите, кто вы в VGarage — от этого зависит, что увидите в приложении</p>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { roleLabels, useAuth } from '../auth';
+import { Logo } from '../components/Logo';
 import { hubModules } from '../data';
 
 export function Home() {
@@ -8,18 +9,16 @@ export function Home() {
   return (
     <div className="page">
       <div
-        className="brand"
         style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
       >
-        <div>
-          V<span>Garage</span>
-        </div>
+        <Logo size={30} />
         <Link to={profile ? '/cabinet' : '/register'} className="chip">
           {profile ? roleLabels[profile.role] : 'Войти'}
         </Link>
       </div>
 
       <section className="hero" aria-label="VGarage">
+        <Logo size={56} withWordmark={false} className="hero-logo" />
         <div className="hero-brand">
           V<span>Garage</span>
         </div>
