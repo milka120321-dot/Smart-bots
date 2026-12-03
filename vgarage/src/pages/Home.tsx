@@ -20,7 +20,8 @@ export function Home() {
       <section className="hero" aria-label="VGarage">
         <Logo size={56} withWordmark={false} className="hero-logo" />
         <div className="hero-brand">
-          V<span>Garage</span>
+          <span>V</span>
+          <span className="brand-g">G</span>arage
         </div>
         <p>
           Единое приложение для авто: водители, компании и помощники на дороге — прикурить, бензин, эвакуатор и

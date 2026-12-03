@@ -126,6 +126,24 @@ p {
   color: var(--brand);
 }
 
+/* V = prefix accent, G stays visually primary via weight of Garage */
+.brand-g {
+  color: var(--text);
+  position: relative;
+}
+
+.brand-g::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 0.12em;
+  background: var(--accent);
+  border-radius: 99px;
+  opacity: 0.9;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -167,8 +185,12 @@ p {
   margin-bottom: 10px;
 }
 
-.hero-brand span {
+.hero-brand > span:first-child {
   color: var(--brand);
+}
+
+.hero-brand .brand-g {
+  color: var(--text);
 }
 
 .hero p {

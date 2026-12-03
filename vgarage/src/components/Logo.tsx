@@ -21,25 +21,36 @@ export function Logo({ size = 28, withWordmark = true, className, style }: LogoP
         aria-label={withWordmark ? undefined : 'VGarage'}
       >
         <rect width="64" height="64" rx="16" fill="#12161F" />
-        <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
+        <rect
+          x="1.5"
+          y="1.5"
+          width="61"
+          height="61"
+          rx="14.5"
+          stroke="rgba(255,255,255,0.12)"
+          strokeWidth="1.5"
+        />
+        {/* V = приставка */}
         <path
-          d="M18 18 L32 50 L46 18"
+          d="M10 16 L20 48 L30 16"
           stroke="#F5A623"
-          strokeWidth="7"
+          strokeWidth="5.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <rect x="14" y="26" width="36" height="8" rx="2.5" fill="#7EB8DA" />
+        {/* G = главная буква Garage */}
         <path
-          d="M20 30 H26 M30 30 H36 M40 30 H46"
-          stroke="#12161F"
-          strokeWidth="2.2"
+          d="M48 22.5 A14 14 0 1 0 48 41.5"
+          stroke="#F4F6F8"
+          strokeWidth="5.5"
           strokeLinecap="round"
         />
+        <path d="M48 32 H38" stroke="#7EB8DA" strokeWidth="5.5" strokeLinecap="round" />
       </svg>
       {withWordmark && (
         <span className="brand" style={{ fontSize: size > 30 ? '1.35rem' : '1.05rem' }}>
-          V<span>Garage</span>
+          <span>V</span>
+          <span className="brand-g">G</span>arage
         </span>
       )}
     </div>
