@@ -33,6 +33,14 @@ export const hubModules = [
     tone: 'brand' as const,
   },
   {
+    id: 'clubs',
+    title: 'Клубы',
+    desc: 'Общий чат и клубы по моделям',
+    to: '/clubs',
+    icon: '◈',
+    tone: 'accent' as const,
+  },
+  {
     id: 'guides',
     title: 'Что делать',
     desc: 'Понятные инструкции',
@@ -57,6 +65,164 @@ export const hubModules = [
     tone: 'accent' as const,
   },
 ];
+
+export type ClubPost = {
+  id: string;
+  author: string;
+  time: string;
+  text: string;
+  tag?: string;
+};
+
+export type Club = {
+  id: string;
+  title: string;
+  subtitle: string;
+  members: string;
+  postsCount: string;
+  color: string;
+  general?: boolean;
+  brand?: string;
+  model?: string;
+  year?: string;
+  posts: ClubPost[];
+};
+
+export const clubs: Club[] = [
+  {
+    id: 'general',
+    title: 'Общий чат VGarage',
+    subtitle: 'Форум для всех автомобилистов',
+    members: '12.4k',
+    postsCount: '3.2k',
+    color: '#F5A623',
+    general: true,
+    posts: [
+      {
+        id: 'g1',
+        author: 'Алина',
+        time: '2 мин',
+        tag: 'Совет',
+        text: 'Кто ездит зимой на всесезонке в Алматы — реально хватает или лучше шипы?',
+      },
+      {
+        id: 'g2',
+        author: 'Ерлан',
+        time: '18 мин',
+        tag: 'Обсуждение',
+        text: 'Сегодня на Аль-Фараби помог парню прикурить. Держите провода в багажнике — спасают.',
+      },
+      {
+        id: 'g3',
+        author: 'Нурлан',
+        time: '1 ч',
+        tag: 'Вопрос',
+        text: 'Где нормально делают развал-схождение без накруток?',
+      },
+    ],
+  },
+  {
+    id: 'hyundai-elantra-2024',
+    title: 'Hyundai Elantra 2024',
+    subtitle: 'Клуб владельцев · советы и обсуждения',
+    members: '1.8k',
+    postsCount: '426',
+    color: '#7EB8DA',
+    brand: 'Hyundai',
+    model: 'Elantra',
+    year: '2024',
+    posts: [
+      {
+        id: 'e1',
+        author: 'Камила',
+        time: '5 мин',
+        tag: 'Совет',
+        text: 'На Elantra 2024 после 5 тыс. км лучше перейти на масло 5W-30 — меньше шума на холодную.',
+      },
+      {
+        id: 'e2',
+        author: 'Тимур',
+        time: '40 мин',
+        tag: 'Обсуждение',
+        text: 'У кого скрипит обшивка двери на кочках? Чем обработали?',
+      },
+      {
+        id: 'e3',
+        author: 'Даулет',
+        time: '3 ч',
+        tag: 'Совет',
+        text: 'Коврики EVA сюда идеально садятся. Берите с бортиком — зимой грязь не течёт.',
+      },
+    ],
+  },
+  {
+    id: 'toyota-camry-2019',
+    title: 'Toyota Camry 2019',
+    subtitle: 'Клуб владельцев · ТО и лайфхаки',
+    members: '3.1k',
+    postsCount: '912',
+    color: '#5FD0A5',
+    brand: 'Toyota',
+    model: 'Camry',
+    year: '2019',
+    posts: [
+      {
+        id: 'c1',
+        author: 'Серик',
+        time: '12 мин',
+        tag: 'Совет',
+        text: 'На 80–90 тыс. км проверьте опоры двигателя — у Camry это частая история.',
+      },
+      {
+        id: 'c2',
+        author: 'Мадина',
+        time: '2 ч',
+        tag: 'Обсуждение',
+        text: 'Кто ставил Android-магнитолу без потери камеры? Нужен нормальный вариант.',
+      },
+    ],
+  },
+  {
+    id: 'kia-k5-2022',
+    title: 'Kia K5 2022',
+    subtitle: 'Клуб владельцев · тюнинг и сервис',
+    members: '2.2k',
+    postsCount: '588',
+    color: '#FF7A59',
+    brand: 'Kia',
+    model: 'K5',
+    year: '2022',
+    posts: [
+      {
+        id: 'k1',
+        author: 'Арман',
+        time: '25 мин',
+        tag: 'Совет',
+        text: 'Если стучит на мелкой яме — сначала смотрите стойки стабилизатора, не лезьте сразу в подвеску.',
+      },
+    ],
+  },
+  {
+    id: 'chevrolet-cobalt',
+    title: 'Chevrolet Cobalt',
+    subtitle: 'Клуб владельцев · бюджетный класс',
+    members: '960',
+    postsCount: '210',
+    color: '#C084FC',
+    brand: 'Chevrolet',
+    model: 'Cobalt',
+    posts: [
+      {
+        id: 'cb1',
+        author: 'Жанар',
+        time: '55 мин',
+        tag: 'Вопрос',
+        text: 'Какой аккумулятор лучше брать на зиму, чтобы утром стабильно крутил?',
+      },
+    ],
+  },
+];
+
 
 export const sosCases = [
   {

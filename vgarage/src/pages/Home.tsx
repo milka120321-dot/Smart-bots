@@ -130,6 +130,15 @@ export function Home() {
               <span>Страховка, пробег, напоминания</span>
             </div>
           </Link>
+          <Link to="/clubs" className="list-item">
+            <div className="icon" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+              ◈
+            </div>
+            <div className="body">
+              <strong>Клубы и форум</strong>
+              <span>Общий чат и клубы по маркам авто</span>
+            </div>
+          </Link>
         </div>
       </section>
     </div>

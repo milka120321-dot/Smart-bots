@@ -669,3 +669,127 @@ p {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+.club-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(245, 166, 35, 0.22), transparent 55%),
+    linear-gradient(180deg, #1c2433, #12161f);
+  border: 1px solid rgba(245, 166, 35, 0.28);
+}
+
+.club-hero strong {
+  font-family: Syne, sans-serif;
+  font-size: 1.2rem;
+}
+
+.club-hero > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.club-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.club-hero-cta {
+  margin-top: 6px;
+  color: var(--brand) !important;
+  font-weight: 600;
+}
+
+.club-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.club-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: Syne, sans-serif;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.club-card .body strong,
+.club-room-head h1 {
+  display: block;
+  font-size: 1rem;
+}
+
+.club-card .body span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.club-room-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.club-room-head h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.composer input {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  padding: 0 14px;
+  outline: none;
+}
+
+.composer input:focus {
+  border-color: rgba(245, 166, 35, 0.45);
+}
+
+.post-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.post-card p {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}

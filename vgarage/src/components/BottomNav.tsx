@@ -7,9 +7,9 @@ export function BottomNav() {
   const items = [
     { to: '/', label: 'Главная', icon: '⌂', end: true },
     { to: '/sos', label: 'SOS', icon: '!', end: false },
+    { to: '/clubs', label: 'Клубы', icon: '◈', end: false },
     { to: '/services', label: 'Рядом', icon: '◎', end: false },
     { to: profile ? '/cabinet' : '/register', label: profile ? 'Кабинет' : 'Вход', icon: '▣', end: false },
-    { to: '/guides', label: 'Гайды', icon: '☰', end: false },
   ];
 
   return (
