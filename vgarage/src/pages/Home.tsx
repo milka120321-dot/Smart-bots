@@ -2,22 +2,6 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth';
 import { Logo } from '../components/Logo';
 
-function CarArt({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 180 90" fill="none" aria-hidden>
-      <path
-        d="M18 58 C28 40 48 28 78 26 H118 C142 26 156 38 168 52 V64 H18 Z"
-        fill="rgba(255,255,255,0.22)"
-      />
-      <path d="M34 58 H158" stroke="rgba(255,255,255,0.55)" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="48" cy="66" r="11" fill="#12161F" stroke="rgba(255,255,255,0.7)" strokeWidth="3" />
-      <circle cx="138" cy="66" r="11" fill="#12161F" stroke="rgba(255,255,255,0.7)" strokeWidth="3" />
-      <path d="M70 34 H112 C124 34 132 40 136 48 H66 C68 40 70 34 70 34 Z" fill="rgba(18,22,31,0.35)" />
-      <path d="M22 52 H38" stroke="#FFE0B8" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const shortcuts = [
   { to: '/guides', title: 'Мероприятия', icon: '★' },
   { to: '/services', title: 'Маркет', icon: '◎' },
@@ -79,7 +63,7 @@ export function Home() {
             <span>На дороге нужна помощь? Мы рядом 24/7</span>
             <span className="feature-btn">Связаться сейчас</span>
           </div>
-          <CarArt className="mock-car" />
+          <img className="mock-car-img" src="/sos-car.jpg" alt="" />
         </Link>
 
         <Link to="/clubs" className="feature-card clubs-card mock-clubs">
@@ -138,8 +122,7 @@ export function Home() {
           <span>Скорость, свет и движ — смотрите ближайшие события</span>
           <span className="feature-btn">Смотреть события</span>
         </div>
-        <div className="mock-promo-glow" aria-hidden />
-        <CarArt className="mock-promo-car" />
+        <img className="mock-promo-img" src="/drift-banner.jpg" alt="" />
       </Link>
 
       <div className="dock-row" aria-label="Быстрые разделы">
