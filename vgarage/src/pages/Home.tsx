@@ -87,7 +87,6 @@ export function Home() {
       <section className="mock-hero-grid">
         <Link to="/sos" className="feature-card sos-card mock-sos">
           <div className="mock-sos-copy">
-            <span className="feature-kicker siren">🚨 SOS</span>
             <strong>SOS</strong>
             <span>Экстренная помощь на дороге 24/7</span>
             <span className="feature-btn light">Связаться сейчас →</span>

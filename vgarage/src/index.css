@@ -1342,7 +1342,8 @@ p {
 @media (max-width: 430px) {
   .mock-hero-grid,
   .mock-mid-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .mock-a .greeting h1 {
@@ -1350,12 +1351,28 @@ p {
   }
 
   .mock-sos {
-    padding-right: 16px;
-    padding-bottom: 72px;
+    overflow: hidden;
+    padding-right: 96px;
+    min-height: 170px;
   }
 
   .mock-car-bleed {
-    width: 120px;
-    height: 70px;
+    width: 108px;
+    height: 64px;
+    right: -4px;
+    bottom: 8px;
+    border-radius: 12px;
+  }
+
+  .mock-clubs strong {
+    font-size: 1.05rem;
+  }
+
+  .quick-tile.solid {
+    min-height: 88px;
+  }
+
+  .dock-row {
+    bottom: calc(76px + var(--safe-bottom));
   }
 }
