@@ -6,14 +6,14 @@ export function BottomNav() {
 
   const items = [
     { to: '/', label: 'Главная', icon: '⌂', end: true },
-    { to: '/sos', label: 'SOS', icon: '!', end: false },
+    { to: '/car', label: 'Гараж', icon: '▣', end: false },
     { to: '/clubs', label: 'Клубы', icon: '◈', end: false },
-    { to: '/services', label: 'Рядом', icon: '◎', end: false },
-    { to: profile ? '/cabinet' : '/register', label: profile ? 'Кабинет' : 'Вход', icon: '▣', end: false },
+    { to: '/services', label: 'Маркет', icon: '◎', end: false },
+    { to: profile ? '/cabinet' : '/register', label: 'Профиль', icon: '☺', end: false },
   ];
 
   return (
-    <nav className="bottom-nav" aria-label="Навигация">
+    <nav className="bottom-nav mock-nav" aria-label="Навигация">
       {items.map((item) => (
         <NavLink
           key={item.to}
