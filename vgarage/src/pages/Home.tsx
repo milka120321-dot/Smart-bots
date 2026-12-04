@@ -1,95 +1,78 @@
 import { Link } from 'react-router-dom';
 import { roleLabels, useAuth } from '../auth';
 import { Logo } from '../components/Logo';
-import { hubModules } from '../data';
+
+const quickActions = [
+  { to: '/car', title: 'Добавить авто', icon: '▣', tone: 'orange' },
+  { to: '/services?cat=parts', title: 'Запчасти', icon: '⚙', tone: 'teal' },
+  { to: '/services?cat=fuel', title: 'Топливо', icon: '◇', tone: 'orange' },
+  { to: '/guides', title: 'Напоминания', icon: '◉', tone: 'violet' },
+];
+
+const activity = [
+  { title: 'Заправка отмечена', meta: 'Сегодня · 42 л', tone: 'orange', icon: '◆' },
+  { title: 'Пора к замене масла', meta: 'Через 1 600 км', tone: 'teal', icon: '⚒' },
+  { title: 'Встреча клуба Drift Night', meta: 'Клубы · пятница', tone: 'violet', icon: '★' },
+];
 
 export function Home() {
   const { profile } = useAuth();
+  const name = profile?.name?.split(' ')[0] || 'Автоэнтузиаст';
 
   return (
-    <div className="page">
-      <div
-        style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-      >
+    <div className="page style-a">
+      <div className="top-row">
         <Logo size={30} />
-        <Link to={profile ? '/cabinet' : '/register'} className="chip">
-          {profile ? roleLabels[profile.role] : 'Войти'}
-        </Link>
+        <div className="top-actions">
+          <span className="chip location-chip">Алматы</span>
+          <Link to={profile ? '/cabinet' : '/register'} className="chip">
+            {profile ? roleLabels[profile.role] : 'Войти'}
+          </Link>
+        </div>
       </div>
 
-      <section className="hero" aria-label="VGarage">
-        <Logo size={56} withWordmark={false} className="hero-logo" />
-        <div className="hero-brand">
-          <span>V</span>
-          <span className="brand-g">G</span>arage
-        </div>
-        <p>
-          Единое приложение для авто: водители, компании и помощники на дороге — прикурить, бензин, эвакуатор и
-          сервисы в одном месте.
-        </p>
-        {!profile && (
-          <Link to="/register" className="btn btn-primary" style={{ marginTop: 16, alignSelf: 'flex-start' }}>
-            Зарегистрироваться
-          </Link>
-        )}
+      <section className="greeting">
+        <p className="eyebrow">VGarage · твой гараж, твои правила</p>
+        <h1>
+          Привет, {name}!
+        </h1>
+        <p className="muted">Готовы завести мотор? Помощь, клубы и сервисы уже здесь.</p>
+      </section>
+
+      <section className="feature-stack">
+        <Link to="/sos" className="feature-card sos-card">
+          <div>
+            <span className="feature-kicker">SOS</span>
+            <strong>Помощь на дороге</strong>
+            <span>ДТП, колесо, аккумулятор — шаги и вызов рядом</span>
+          </div>
+          <span className="feature-btn">Связаться</span>
+        </Link>
+
+        <Link to="/clubs" className="feature-card clubs-card">
+          <div>
+            <span className="feature-kicker">Клубы</span>
+            <strong>Сообщества по интересам</strong>
+            <span>Общий чат и клубы по маркам: Elantra, Camry, K5…</span>
+          </div>
+          <span className="feature-btn ghost">Смотреть клубы</span>
+        </Link>
       </section>
 
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Три стороны сервиса</h2>
-            <p>Автолюбители · компании · те, кто может помочь рядом</p>
+            <h2>Быстрые действия</h2>
+            <p>Яркие ярлыки под частые задачи</p>
           </div>
         </div>
-        <div className="stack">
-          <Link to="/register" className="list-item">
-            <div className="icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
-              ▣
-            </div>
-            <div className="body">
-              <strong>Автолюбитель</strong>
-              <span>Нужна помощь, СТО, документы, подсказки</span>
-            </div>
-          </Link>
-          <Link to="/register" className="list-item">
-            <div className="icon" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-              ◎
-            </div>
-            <div className="body">
-              <strong>Компания</strong>
-              <span>СТО, шины, мойка, эвакуатор, запчасти</span>
-            </div>
-          </Link>
-          <Link to="/register" className="list-item">
-            <div className="icon" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}>
-              !
-            </div>
-            <div className="body">
-              <strong>Помощник на дороге</strong>
-              <span>Прикурить, бензин, колесо, вскрыть авто</span>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <h2>Всё для авто</h2>
-            <p>Один вход — все задачи на дороге и вокруг машины</p>
-          </div>
-        </div>
-
-        <div className="grid-2">
-          {hubModules.map((mod) => (
-            <Link key={mod.id} to={mod.to} className={`tile ${mod.tone}`}>
-              <div className="icon" aria-hidden>
-                {mod.icon}
-              </div>
-              <div>
-                <strong>{mod.title}</strong>
-                <span>{mod.desc}</span>
-              </div>
+        <div className="quick-grid">
+          {quickActions.map((item) => (
+            <Link key={item.title} to={item.to} className={`quick-tile ${item.tone}`}>
+              <span className="quick-icon" aria-hidden>
+                {item.icon}
+              </span>
+              <strong>{item.title}</strong>
             </Link>
           ))}
         </div>
@@ -98,49 +81,30 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Сейчас полезно</h2>
-            <p>Быстрые действия без поиска по меню</p>
+            <h2>Активность</h2>
+            <p>Живая лента вокруг авто</p>
           </div>
         </div>
         <div className="stack">
-          <Link to="/sos" className="list-item">
-            <div className="icon" style={{ background: 'var(--danger-soft)', color: 'var(--danger)' }}>
-              !
+          {activity.map((item) => (
+            <div key={item.title} className="activity-item">
+              <div className={`activity-icon ${item.tone}`}>{item.icon}</div>
+              <div>
+                <strong>{item.title}</strong>
+                <span className="muted">{item.meta}</span>
+              </div>
             </div>
-            <div className="body">
-              <strong>Нужна помощь на дороге</strong>
-              <span>Выберите ситуацию — получите шаги</span>
-            </div>
-          </Link>
-          <Link to="/services" className="list-item">
-            <div className="icon" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-              ◎
-            </div>
-            <div className="body">
-              <strong>Найти СТО / шины / АЗС</strong>
-              <span>Сервисы рядом с вами</span>
-            </div>
-          </Link>
-          <Link to="/car" className="list-item">
-            <div className="icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
-              ▣
-            </div>
-            <div className="body">
-              <strong>Документы и ТО</strong>
-              <span>Страховка, пробег, напоминания</span>
-            </div>
-          </Link>
-          <Link to="/clubs" className="list-item">
-            <div className="icon" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-              ◈
-            </div>
-            <div className="body">
-              <strong>Клубы и форум</strong>
-              <span>Общий чат и клубы по маркам авто</span>
-            </div>
-          </Link>
+          ))}
         </div>
       </section>
+
+      <Link to="/clubs/hyundai-elantra-2024" className="promo-banner">
+        <div>
+          <strong>Drift. Speed. Adrenaline.</strong>
+          <span>Загляните в клубные обсуждения и советы владельцев</span>
+        </div>
+        <span className="feature-btn">К клубам</span>
+      </Link>
     </div>
   );
 }
